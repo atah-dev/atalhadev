@@ -47,7 +47,7 @@ svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke
 .pane{padding:24px 16px 100px}
 .pane.gal{padding-top:16px}
 .pane[hidden]{display:none}
-.tile.im,.ph{content-visibility:auto}
+.tile.im,.ph{transform:translateZ(0)}
 img{-webkit-user-drag:none;user-drag:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .tile.im img,.ph img{pointer-events:none}
 .eng{touch-action:pan-y pinch-zoom}
@@ -56,7 +56,7 @@ img{-webkit-user-drag:none;user-drag:none;-webkit-user-select:none;user-select:n
 .eng .more{height:auto;opacity:1}
 .eng .theme{opacity:var(--sa,1)}
 .eng .cacts{opacity:var(--ca,0)}
-.eng .inner{will-change:transform}
+.eng .inner{will-change:transform;backface-visibility:hidden;-webkit-backface-visibility:hidden}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .dock nav{-webkit-backdrop-filter:none;backdrop-filter:none}}
 :root[data-theme="dark"] .dock nav{-webkit-backdrop-filter:none;backdrop-filter:none}
 h2{font-size:17px;font-weight:500;margin:0 0 10px;letter-spacing:-.01em}
@@ -395,6 +395,8 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){if(
 if(window.ResizeObserver){var rt=0;new ResizeObserver(function(){if(!st.on)return;clearTimeout(rt);rt=setTimeout(function(){if(st.drag||st.raf)return;var h0=st.h,s0=st.s;metrics();st.h=Math.min(h0,st.hMax);st.s=Math.min(s0,Math.max(0,st.R-st.h));render()},120)}).observe(inner)}
 setMode();
 addEventListener("pageshow",function(){if(st.on){stopMotion();st.drag=false;T.mode=0;T.id=null;metrics();render()}});
+function warm(){var im=[].slice.call(document.images),i=0;(function nx(){if(i>=im.length)return;var e=im[i++];(e.decode?e.decode():Promise.resolve()).catch(function(){}).then(function(){setTimeout(nx,16)})})()}
+if(document.readyState==="complete")setTimeout(warm,300);else addEventListener("load",function(){setTimeout(warm,300)});
 function isDark(){var t=root.getAttribute("data-theme");return t?t==="dark":matchMedia("(prefers-color-scheme: dark)").matches}
 function icon(){document.getElementById("ticon").setAttribute("href",isDark()?"#sun":"#moon")}
 function saveTheme(v){try{localStorage.setItem("theme",v)}catch(e){}try{sessionStorage.setItem("theme",v)}catch(e){}try{window.name=(window.name||"").replace(/(?:^|;)theme=(light|dark)/g,"")+";theme="+v}catch(e){}}
